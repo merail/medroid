@@ -4,6 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import merail.tools.devtoolbox.impl.devToolboxScreen
+import merail.tools.devtoolbox.impl.navigateToDevToolbox
 import merail.tools.home.HomeRoute
 import merail.tools.home.homeScreen
 import merail.tools.info.impl.infoScreen
@@ -26,6 +28,7 @@ fun MedroidNavHost(
         homeScreen(
             navigateToInfo = navController::navigateToInfo,
             navigateToPackages = navController::navigateToPackages,
+            navigateToDevToolbox = navController::navigateToDevToolbox,
         )
 
         infoScreen(onBack = navController::navigateUp)
@@ -38,5 +41,7 @@ fun MedroidNavHost(
         )
 
         appDetailsScreen(onBack = navController::navigateUp)
+
+        devToolboxScreen(onBack = navController::navigateUp)
     }
 }

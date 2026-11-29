@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="devtoolbox_title">Инструменты разработчика</string>
+    <string name="devtoolbox_back">Назад</string>
+    <string name="devtoolbox_collapse">Свернуть</string>
+    <string name="devtoolbox_expand">Развернуть</string>
+    <string name="devtoolbox_copy">Скопировать</string>
+    <string name="devtoolbox_error">Ошибка</string>
+    <string name="devtoolbox_result">Результат</string>
+
+    <string name="devtoolbox_encoding_title">Base64 и хэши</string>
+    <string name="devtoolbox_encoding_input">Текст</string>
+    <string name="devtoolbox_encoding_encode">Base64 кодировать</string>
+    <string name="devtoolbox_encoding_decode">Base64 декодировать</string>
+    <string name="devtoolbox_hash_md5">MD5</string>
+    <string name="devtoolbox_hash_sha1">SHA-1</string>
+    <string name="devtoolbox_hash_sha256">SHA-256</string>
+
+    <string name="devtoolbox_regex_title">Regex</string>
+    <string name="devtoolbox_regex_pattern">Паттерн</string>
+    <string name="devtoolbox_regex_text">Текст</string>
+    <string name="devtoolbox_regex_test">Проверить</string>
+    <string name="devtoolbox_regex_count">Совпадений: %1$d</string>
+
+    <string name="devtoolbox_generator_title">Генератор</string>
+    <string name="devtoolbox_generator_uuid">UUID</string>
+    <string name="devtoolbox_generator_random">Случайная строка</string>
+    <string name="devtoolbox_generator_length">Длина</string>
+    <string name="devtoolbox_generator_generate">Сгенерировать</string>
+
+    <string name="devtoolbox_color_title">Цвет</string>
+    <string name="devtoolbox_color_hex">HEX, например #1A73E8</string>
+    <string name="devtoolbox_color_rgb">RGB</string>
+    <string name="devtoolbox_color_hsl">HSL</string>
+
+    <string name="devtoolbox_converter_title">Конвертеры</string>
+    <string name="devtoolbox_converter_px">px</string>
+    <string name="devtoolbox_converter_epoch">Epoch (секунды)</string>
+    <string name="devtoolbox_px_to_dp">px → dp</string>
+    <string name="devtoolbox_dp_to_px">dp → px</string>
+    <string name="devtoolbox_epoch_to_date">epoch → дата</string>
+    <string name="devtoolbox_date_to_epoch">дата → epoch</string>
+    <string name="devtoolbox_convert">Конвертировать</string>
+</resources>

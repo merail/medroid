@@ -10,11 +10,13 @@ data object HomeRoute
 fun NavGraphBuilder.homeScreen(
     navigateToInfo: () -> Unit,
     navigateToPackages: () -> Unit,
+    navigateToDevToolbox: () -> Unit,
 ) {
     composable<HomeRoute> {
         HomeScreen(
             onInfoClick = navigateToInfo,
             onPackagesClick = navigateToPackages,
+            onDevToolboxClick = navigateToDevToolbox,
         )
     }
 }

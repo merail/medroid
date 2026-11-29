@@ -33,12 +33,13 @@ Each utility is a separate pair of `<feature>/api` + `<feature>/impl` modules (s
 
 Offline utilities with no permissions (clipboard only); gives the RuStore build standalone value:
 
-- [ ] base64 / MD5 / SHA-1 / SHA-256 encode + decode
-- [ ] JSON formatter / validator, YAML ↔ JSON, JWT decoder
-- [ ] regex tester with match highlighting
-- [ ] UUID / random string generator
-- [ ] color converter (HEX ↔ RGB ↔ HSL)
-- [ ] epoch ↔ date, unit converters (px↔dp, bytes)
+- [x] base64 / MD5 / SHA-1 / SHA-256 encode + decode
+- [x] regex tester with match highlighting
+- [x] UUID / random string generator
+- [x] color converter (HEX ↔ RGB ↔ HSL)
+- [x] epoch ↔ date, unit converters (px↔dp)
+
+Dropped as unnecessary (2026-11-29): JSON formatter/validator, YAML ↔ JSON, JWT decoder, bytes → human-readable converter.
 
 ## 4. Network diagnostics (new module)
 

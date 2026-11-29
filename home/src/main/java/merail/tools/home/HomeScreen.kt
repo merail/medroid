@@ -14,6 +14,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -32,6 +33,7 @@ import androidx.compose.ui.unit.dp
 internal fun HomeScreen(
     onInfoClick: () -> Unit,
     onPackagesClick: () -> Unit,
+    onDevToolboxClick: () -> Unit,
 ) {
     LazyColumn(
         modifier = Modifier
@@ -66,6 +68,15 @@ internal fun HomeScreen(
                 title = stringResource(R.string.home_packages_title),
                 description = stringResource(R.string.home_packages_description),
                 onClick = onPackagesClick,
+            )
+        }
+
+        item {
+            ToolItem(
+                icon = Icons.Filled.Code,
+                title = stringResource(R.string.home_devtoolbox_title),
+                description = stringResource(R.string.home_devtoolbox_description),
+                onClick = onDevToolboxClick,
             )
         }
     }
