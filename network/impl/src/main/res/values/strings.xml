@@ -15,6 +15,9 @@
     <string name="network_link_speed">Скорость соединения</string>
     <string name="network_link_speed_value">%1$d Мбит/с</string>
     <string name="network_wifi_band">Диапазон Wi-Fi</string>
+    <string name="network_band_2_4_ghz">2.4 ГГц</string>
+    <string name="network_band_5_ghz">5 ГГц</string>
+    <string name="network_band_6_ghz">6 ГГц</string>
     <string name="network_wifi_channel">Канал</string>
     <string name="network_wifi_signal">Сигнал</string>
     <string name="network_wifi_signal_value">%1$d дБм (%2$d%%)</string>

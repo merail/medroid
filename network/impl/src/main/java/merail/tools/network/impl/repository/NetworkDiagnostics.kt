@@ -17,11 +17,13 @@ import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import merail.tools.core.ILogger
+import merail.tools.core.orZero
 import merail.tools.network.api.INetworkDiagnostics
 import merail.tools.network.api.model.CurrentNetworkInfo
 import merail.tools.network.api.model.DnsRecord
 import merail.tools.network.api.model.PingResult
 import merail.tools.network.api.model.PortScanResult
+import merail.tools.network.impl.R
 import java.net.HttpURLConnection
 import java.net.Inet4Address
 import java.net.Inet6Address
@@ -163,13 +165,13 @@ internal class NetworkDiagnostics @Inject constructor(
     }
 
     private fun dohLookup(host: String, type: String): List<DnsRecord> {
-        val url = "$DOH_ENDPOINT?name=${URLEncoder.encode(host, "UTF-8")}&type=$type"
+        val url = "$DOH_ENDPOINT?name=${URLEncoder.encode(host, CHARSET_UTF_8)}&type=$type"
         val connection = URL(url).openConnection() as HttpURLConnection
         try {
             connection.connectTimeout = DOH_TIMEOUT_MS
             connection.readTimeout = DOH_TIMEOUT_MS
-            connection.requestMethod = "GET"
-            connection.setRequestProperty("Accept", "application/dns-json")
+            connection.requestMethod = HTTP_METHOD_GET
+            connection.setRequestProperty(HTTP_HEADER_ACCEPT, HTTP_ACCEPT_DNS_JSON)
             if (connection.responseCode != HttpURLConnection.HTTP_OK) {
                 logger.warn(TAG, "DoH returned HTTP ${connection.responseCode} for $type $host")
                 return emptyList()
@@ -215,7 +217,7 @@ internal class NetworkDiagnostics @Inject constructor(
     private fun parseReferralServer(response: String): String? =
         response.lineSequence()
             .map { it.trim() }
-            .firstOrNull { it.startsWith("refer:", ignoreCase = true) }
+            .firstOrNull { it.startsWith(WHOIS_REFERRAL_PREFIX, ignoreCase = true) }
             ?.substringAfter(':')
             ?.trim()
 
@@ -236,10 +238,10 @@ internal class NetworkDiagnostics @Inject constructor(
     }
 
     private fun wifiBandAndChannel(frequencyMhz: Int): Pair<String, Int>? = when (frequencyMhz) {
-        CHANNEL_14_FREQUENCY_MHZ -> "2.4 ГГц" to 14
-        in 2412..2472 -> "2.4 ГГц" to (frequencyMhz - 2412) / 5 + 1
-        in 5035..5865 -> "5 ГГц" to (frequencyMhz - 5000) / 5
-        in 5955..7115 -> "6 ГГц" to (frequencyMhz - 5950) / 5
+        CHANNEL_14_FREQUENCY_MHZ -> context.getString(R.string.network_band_2_4_ghz) to 14
+        in 2412..2472 -> context.getString(R.string.network_band_2_4_ghz) to (frequencyMhz - 2412) / 5 + 1
+        in 5035..5865 -> context.getString(R.string.network_band_5_ghz) to (frequencyMhz - 5000) / 5
+        in 5955..7115 -> context.getString(R.string.network_band_6_ghz) to (frequencyMhz - 5950) / 5
         else -> null
     }
 
@@ -248,13 +250,18 @@ internal class NetworkDiagnostics @Inject constructor(
         15 -> TYPE_MX
         16 -> TYPE_TXT
         28 -> TYPE_AAAA
-        else -> "TYPE_$this"
+        else -> UNKNOWN_TYPE_PREFIX + this
     }
-
-    private fun Int?.orZero(): Int = this ?: 0
 
     private companion object {
         const val TAG = "NetworkDiagnostics"
+
+        const val CHARSET_UTF_8 = "UTF-8"
+        const val HTTP_METHOD_GET = "GET"
+        const val HTTP_HEADER_ACCEPT = "Accept"
+        const val HTTP_ACCEPT_DNS_JSON = "application/dns-json"
+        const val WHOIS_REFERRAL_PREFIX = "refer:"
+        const val UNKNOWN_TYPE_PREFIX = "TYPE_"
 
         const val WHOIS_PORT = 43
         const val WHOIS_IANA_SERVER = "whois.iana.org"

@@ -10,7 +10,7 @@ import kotlin.math.roundToInt
 internal class ColorTool @Inject constructor() : IColorTool {
 
     override fun hexToRgb(hex: String): RgbColor {
-        val value = hex.trim().removePrefix("#")
+        val value = hex.trim().removePrefix(HEX_PREFIX)
         require(
             value.length == 6 &&
                 value.all { it.isDigit() || it.lowercaseChar() in 'a'..'f' },
@@ -23,7 +23,7 @@ internal class ColorTool @Inject constructor() : IColorTool {
     }
 
     override fun rgbToHex(rgb: RgbColor): String =
-        "#%02X%02X%02X".format(rgb.red, rgb.green, rgb.blue)
+        HEX_RGB_FORMAT.format(rgb.red, rgb.green, rgb.blue)
 
     override fun rgbToHsl(rgb: RgbColor): HslColor {
         val r = rgb.red / 255f
@@ -82,5 +82,10 @@ internal class ColorTool @Inject constructor() : IColorTool {
             value < 2f / 3f -> p + (q - p) * (2f / 3f - value) * 6f
             else -> p
         }
+    }
+
+    private companion object {
+        const val HEX_PREFIX = "#"
+        const val HEX_RGB_FORMAT = "#%02X%02X%02X"
     }
 }

@@ -116,7 +116,7 @@ internal fun PackagesScreen(
                 }
 
                 Text(
-                    text = "Поиск приложений",
+                    text = stringResource(R.string.packages_title),
                     style = MaterialTheme.typography.headlineMedium,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.weight(1f),

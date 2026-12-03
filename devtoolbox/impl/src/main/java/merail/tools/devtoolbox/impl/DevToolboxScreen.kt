@@ -54,6 +54,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import merail.tools.core.copyToClipboard
+import merail.tools.core.orDash
 import merail.tools.devtoolbox.api.IColorTool
 import merail.tools.devtoolbox.api.IConverterTool
 import merail.tools.devtoolbox.api.IEncodingTool
@@ -259,7 +260,7 @@ private fun RegexToolSection(tool: IRegexTool) {
 @Composable
 private fun GeneratorToolSection(tool: IGeneratorTool) {
     val uuid = rememberSaveable { mutableStateOf("") }
-    val length = rememberSaveable { mutableStateOf("32") }
+    val length = rememberSaveable { mutableStateOf(DEFAULT_RANDOM_LENGTH.toString()) }
     val random = rememberSaveable { mutableStateOf("") }
 
     ExpandableToolItem(title = stringResource(R.string.devtoolbox_generator_title)) {
@@ -586,7 +587,7 @@ private fun ToolOutput(
                 .padding(top = 4.dp),
         ) {
             Text(
-                text = value.ifBlank { "—" },
+                text = value.orDash(),
                 style = MaterialTheme.typography.bodyMedium,
                 fontFamily = FontFamily.Monospace,
                 modifier = Modifier.weight(1f),
@@ -623,3 +624,5 @@ private fun buildHighlighted(
     }
     append(text.substring(lastEnd))
 }
+
+private const val DEFAULT_RANDOM_LENGTH = 32

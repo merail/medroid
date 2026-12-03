@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="packages_title">Поиск приложений</string>
     <string name="packages_search_placeholder">Введите название или packageName</string>
     <string name="packages_back">Назад</string>
     <string name="packages_filter_all">Все</string>

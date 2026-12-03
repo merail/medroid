@@ -48,7 +48,9 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import merail.tools.core.EMPTY_PLACEHOLDER
 import merail.tools.core.copyToClipboard
+import merail.tools.core.orDash
 import merail.tools.network.api.model.DnsRecord
 import merail.tools.network.api.model.PingResult
 import merail.tools.network.api.model.PortScanResult
@@ -103,7 +105,6 @@ internal fun NetworkScreen(
 private fun CurrentNetworkSection(viewModel: NetworkViewModel) {
     val network by viewModel.currentNetwork.collectAsState()
     val error by viewModel.currentNetworkError.collectAsState()
-    val notAvailable = "—"
 
     ExpandableToolItem(title = stringResource(R.string.network_current_title)) {
         error?.let { ErrorText(it) }
@@ -127,23 +128,23 @@ private fun CurrentNetworkSection(viewModel: NetworkViewModel) {
             )
             InfoRow(
                 label = stringResource(R.string.network_dns),
-                value = it.dnsServers.ifEmpty { listOf(notAvailable) }.joinToString("\n"),
+                value = it.dnsServers.ifEmpty { listOf(EMPTY_PLACEHOLDER) }.joinToString("\n"),
             )
             InfoRow(
                 label = stringResource(R.string.network_link_speed),
                 value = if (it.linkSpeedMbps > 0) {
                     stringResource(R.string.network_link_speed_value, it.linkSpeedMbps)
                 } else {
-                    notAvailable
+                    EMPTY_PLACEHOLDER
                 },
             )
             InfoRow(
                 label = stringResource(R.string.network_wifi_band),
-                value = it.wifiBand ?: notAvailable,
+                value = it.wifiBand ?: EMPTY_PLACEHOLDER,
             )
             InfoRow(
                 label = stringResource(R.string.network_wifi_channel),
-                value = it.wifiChannel?.toString() ?: notAvailable,
+                value = it.wifiChannel?.toString() ?: EMPTY_PLACEHOLDER,
             )
             val dbm = it.wifiSignalDbm
             val percent = it.wifiSignalPercent
@@ -152,7 +153,7 @@ private fun CurrentNetworkSection(viewModel: NetworkViewModel) {
                 value = if (dbm != null && percent != null) {
                     stringResource(R.string.network_wifi_signal_value, dbm, percent)
                 } else {
-                    notAvailable
+                    EMPTY_PLACEHOLDER
                 },
             )
         }
@@ -171,8 +172,8 @@ private fun CurrentNetworkSection(viewModel: NetworkViewModel) {
 @Composable
 private fun PingSection(viewModel: NetworkViewModel) {
     val host = rememberSaveable { mutableStateOf("") }
-    val port = rememberSaveable { mutableStateOf("443") }
-    val attempts = rememberSaveable { mutableStateOf("4") }
+    val port = rememberSaveable { mutableStateOf(DEFAULT_PORT.toString()) }
+    val attempts = rememberSaveable { mutableStateOf(DEFAULT_ATTEMPTS.toString()) }
     val results by viewModel.pingResults.collectAsState()
     val error by viewModel.pingError.collectAsState()
     val running by viewModel.pingRunning.collectAsState()
@@ -320,8 +321,8 @@ private fun DnsRecordRow(record: DnsRecord) {
 @Composable
 private fun PortScanSection(viewModel: NetworkViewModel) {
     val host = rememberSaveable { mutableStateOf("") }
-    val startPort = rememberSaveable { mutableStateOf("1") }
-    val endPort = rememberSaveable { mutableStateOf("1024") }
+    val startPort = rememberSaveable { mutableStateOf(DEFAULT_START_PORT.toString()) }
+    val endPort = rememberSaveable { mutableStateOf(DEFAULT_END_PORT.toString()) }
     val results by viewModel.portScanResults.collectAsState()
     val error by viewModel.portScanError.collectAsState()
     val running by viewModel.portScanRunning.collectAsState()
@@ -503,7 +504,7 @@ private fun InfoRow(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Text(
-            text = value.ifBlank { "—" },
+            text = value.orDash(),
             style = MaterialTheme.typography.bodyMedium,
             fontFamily = FontFamily.Monospace,
             modifier = Modifier.padding(top = 4.dp),
@@ -620,7 +621,7 @@ private fun ToolOutput(
                 .padding(top = 4.dp),
         ) {
             Text(
-                text = value.ifBlank { "—" },
+                text = value.orDash(),
                 style = MaterialTheme.typography.bodyMedium,
                 fontFamily = FontFamily.Monospace,
                 modifier = Modifier.weight(1f),

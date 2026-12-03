@@ -12,6 +12,8 @@ import android.graphics.drawable.Drawable
 import android.os.Build
 import dagger.hilt.android.qualifiers.ApplicationContext
 import merail.tools.core.ILogger
+import merail.tools.core.SHA_1
+import merail.tools.core.SHA_256
 import merail.tools.packages.api.IPackagesRepository
 import merail.tools.packages.api.model.AppDetails
 import merail.tools.packages.api.model.AppPermission
@@ -131,7 +133,7 @@ internal class PackagesRepository @Inject constructor(
         if (bytes == null) return ""
         return MessageDigest.getInstance(algorithm)
             .digest(bytes)
-            .joinToString(":") { HEX_FORMAT.format(it.toInt() and 0xFF) }
+            .joinToString(SHA_HEX_SEPARATOR) { HEX_FORMAT.format(it.toInt() and 0xFF) }
     }
 
     private fun PackageInfo.longVersionCodeCompat(): Long {
@@ -162,8 +164,7 @@ internal class PackagesRepository @Inject constructor(
         const val TAG = "PackagesRepository"
         const val LIST_ICON_SIZE_DP = 40
         const val DETAIL_ICON_SIZE_DP = 64
-        const val SHA_1 = "SHA-1"
-        const val SHA_256 = "SHA-256"
         const val HEX_FORMAT = "%02X"
+        const val SHA_HEX_SEPARATOR = ":"
     }
 }

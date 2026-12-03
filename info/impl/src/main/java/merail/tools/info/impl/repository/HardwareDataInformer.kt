@@ -73,7 +73,7 @@ internal class HardwareDataInformer @Inject constructor(
         val major = version shr VULKAN_MAJOR_SHIFT
         val minor = (version shr VULKAN_MINOR_SHIFT) and VULKAN_MINOR_MASK
         val patch = version and VULKAN_PATCH_MASK
-        return "$major.$minor.$patch"
+        return VULKAN_VERSION_FORMAT.format(major, minor, patch)
     }
 
     private companion object {
@@ -83,5 +83,6 @@ internal class HardwareDataInformer @Inject constructor(
         const val VULKAN_MINOR_SHIFT = 12
         const val VULKAN_MINOR_MASK = 0x3FF
         const val VULKAN_PATCH_MASK = 0xFFF
+        const val VULKAN_VERSION_FORMAT = "%d.%d.%d"
     }
 }
