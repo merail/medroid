@@ -65,8 +65,8 @@ Only `INTERNET` (Safe) plus `ACCESS_NETWORK_STATE` and `ACCESS_WIFI_STATE` (Norm
 
 Turn the app into a clean data source for LLMs: the developer taps "copy", pastes into an AI, and the AI interprets/diagnoses. The goal is better *export formats*, not more read-only fields.
 
-- [ ] "Copy as JSON" for the device report (stable keys, no UI labels) alongside the existing "Copy all as text"
-- [ ] "Copy as Markdown" (lists/tables) for readable paste into chats
+- [x] "Copy as JSON" for the device report (stable keys, no UI labels) alongside the existing "Copy all as text"
+- [x] "Copy as Markdown" (lists/tables) for readable paste into chats
 - [ ] Reuse the same export on other blocks: `packages` (per-app details) and network diagnostics results
 - [ ] Keep the JSON schema stable and versioned so prompts/scripts can rely on it
 

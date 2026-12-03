@@ -5,6 +5,7 @@ import androidx.annotation.StringRes
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -24,6 +25,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -67,6 +70,8 @@ internal fun InfoScreen(
             .fillMaxSize(),
     ) {
         item {
+            var exportMenuExpanded by remember { mutableStateOf(false) }
+
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
@@ -89,23 +94,66 @@ internal fun InfoScreen(
                     modifier = Modifier.weight(1f),
                 )
 
-                IconButton(
-                    onClick = {
-                        val report = buildReport(
-                            context = context,
-                            viewModel = viewModel,
-                            isConnected = isConnected,
-                            networkConnection = networkConnection,
-                            ipAddress = ipAddress,
-                            windowInfo = windowInfo,
-                        )
-                        context.copyToClipboard(report)
-                    },
+                Box(
+                    modifier = Modifier.padding(end = 8.dp),
                 ) {
-                    Icon(
-                        imageVector = Icons.Filled.ContentCopy,
-                        contentDescription = stringResource(R.string.info_copy_all),
-                    )
+                    IconButton(onClick = { exportMenuExpanded = true }) {
+                        Icon(
+                            imageVector = Icons.Filled.ContentCopy,
+                            contentDescription = stringResource(R.string.info_export),
+                        )
+                    }
+
+                    DropdownMenu(
+                        expanded = exportMenuExpanded,
+                        onDismissRequest = { exportMenuExpanded = false },
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.info_copy_text)) },
+                            onClick = {
+                                exportMenuExpanded = false
+                                val report = buildReport(
+                                    context = context,
+                                    viewModel = viewModel,
+                                    isConnected = isConnected,
+                                    networkConnection = networkConnection,
+                                    ipAddress = ipAddress,
+                                    windowInfo = windowInfo,
+                                )
+                                context.copyToClipboard(report)
+                            },
+                        )
+
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.info_copy_markdown)) },
+                            onClick = {
+                                exportMenuExpanded = false
+                                val report = buildDeviceReportMarkdown(
+                                    viewModel = viewModel,
+                                    isConnected = isConnected,
+                                    networkConnection = networkConnection,
+                                    ipAddress = ipAddress,
+                                    windowInfo = windowInfo,
+                                )
+                                context.copyToClipboard(report)
+                            },
+                        )
+
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.info_copy_json)) },
+                            onClick = {
+                                exportMenuExpanded = false
+                                val report = buildDeviceReportJson(
+                                    viewModel = viewModel,
+                                    isConnected = isConnected,
+                                    networkConnection = networkConnection,
+                                    ipAddress = ipAddress,
+                                    windowInfo = windowInfo,
+                                )
+                                context.copyToClipboard(report)
+                            },
+                        )
+                    }
                 }
             }
         }
@@ -730,7 +778,7 @@ private fun currentWindowInfo(): WindowInfo {
     )
 }
 
-private data class WindowInfo(
+internal data class WindowInfo(
     val widthDp: Int,
     val heightDp: Int,
     val sizeClass: WindowSizeClass,
@@ -748,7 +796,7 @@ private data class WindowInfo(
         "left=$cutoutLeftPx, top=$cutoutTopPx, right=$cutoutRightPx, bottom=$cutoutBottomPx"
 }
 
-private enum class WindowSizeClass {
+internal enum class WindowSizeClass {
     COMPACT,
     MEDIUM,
     EXPANDED,
