@@ -4,14 +4,19 @@ Medroid is conceived as an app for Android developers: quickly find technical in
 
 Each utility is a separate pair of `<feature>/api` + `<feature>/impl` modules (see CLAUDE.md); `app` only wires them into navigation.
 
+## Positioning
+
+Plain "show me the numbers" is commodity: a cloud LLM can't read the device, but it can describe how to look things up. Medroid's value is being the **deterministic local instrument** — a *sensor* (ground truth, offline, nothing leaves the device, no hallucination) and an *actuator* (one-tap actions: share APK, ADB commands, network probes). The LLM is the analyst. New work should bias toward **structured, AI-ready export** and **automation that can't be "asked away"** (wireless debugging), not more read-only fields.
+
 ## Proposed order
 
 1. ~~Home screen with navigation~~ — done
-2. App details (evolution of `packages`)
-3. Dev toolbox (new module)
-4. Network diagnostics (new module)
-5. Device information (evolution of `info`)
-6. Wireless debugging (dev build only — not publishable in RuStore)
+2. ~~App details (evolution of `packages`)~~ — done
+3. ~~Dev toolbox (new module)~~ — done
+4. ~~Network diagnostics (new module)~~ — done
+5. ~~Device information (evolution of `info`)~~ — done
+6. AI-ready export (structured copy for LLMs)
+7. Wireless debugging (dev build only — not publishable in RuStore)
 
 ## 1. Home screen and navigation
 
@@ -51,12 +56,21 @@ Only `INTERNET` (Safe) plus `ACCESS_NETWORK_STATE` and `ACCESS_WIFI_STATE` (Norm
 
 ## 5. Device information (evolution of `info`)
 
-- [ ] "Copy all as text" — for pasting into a bug report
-- [ ] Current window size class, insets, display cutout (for adaptive layout)
-- [ ] WebView and Google Play Services versions
-- [ ] Hardware features (`FEATURE_*`), sensors, media codecs, OpenGL ES / Vulkan versions
+- [x] "Copy all as text" — for pasting into a bug report
+- [x] Current window size class, insets, display cutout (for adaptive layout)
+- [x] WebView and Google Play Services versions
+- [x] Hardware features (`FEATURE_*`), sensors, media codecs, OpenGL ES / Vulkan versions
 
-## 6. Wireless debugging (new module, dev build only)
+## 6. AI-ready export (structured copy)
+
+Turn the app into a clean data source for LLMs: the developer taps "copy", pastes into an AI, and the AI interprets/diagnoses. The goal is better *export formats*, not more read-only fields.
+
+- [ ] "Copy as JSON" for the device report (stable keys, no UI labels) alongside the existing "Copy all as text"
+- [ ] "Copy as Markdown" (lists/tables) for readable paste into chats
+- [ ] Reuse the same export on other blocks: `packages` (per-app details) and network diagnostics results
+- [ ] Keep the JSON schema stable and versioned so prompts/scripts can rely on it
+
+## 7. Wireless debugging (new module, dev build only)
 
 > **Distribution (RuStore moderation, 2026-11-25):** wireless debugging writes `Settings.Global` and needs `WRITE_SECURE_SETTINGS`, which RuStore lists as **Prohibited** and auto-rejects. So this feature cannot ship in the RuStore build: the RuStore version keeps only the publishable features, and wireless debugging ships in a separate direct-APK build (e.g. GitHub Releases) for developers who already use adb.
 
