@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Medroid (`merail.tools.medroid`) is a single-activity Android app of developer/device tools built with Jetpack Compose, Hilt and type-safe Navigation Compose. Kotlin 2.0, AGP 8.7, Gradle 8.9, JDK 17, `minSdk 26`, `compileSdk`/`targetSdk 36`. UI strings and code comments are in Russian.
+Medroid (`merail.tools.medroid`) is a single-activity Android app of developer/device tools built with Jetpack Compose, Hilt and type-safe Navigation Compose. Kotlin 2.4, AGP 9.5, Gradle 9.9, JDK 17, `minSdk 26`, `compileSdk 37` (minor API 1), `targetSdk 37`. UI strings and code comments are in Russian.
 
 The target audience is Android developers: quick access to technical device info plus dev utilities missing from stock Settings. Planned tools, priorities and known tech debt are tracked in `ROADMAP.md`; check it before starting a new feature and tick items off when done.
 
