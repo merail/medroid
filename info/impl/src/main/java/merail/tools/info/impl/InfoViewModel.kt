@@ -9,8 +9,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import merail.tools.info.api.IDeviceDataInformer
 import merail.tools.info.api.IDisplayDataInformer
+import merail.tools.info.api.IHardwareDataInformer
 import merail.tools.info.api.INetworkDataInformer
 import merail.tools.info.api.IOsDataInformer
+import merail.tools.info.api.ISystemServicesInformer
 import merail.tools.info.api.model.NetworkConnectionType
 import javax.inject.Inject
 
@@ -19,6 +21,8 @@ internal class InfoViewModel @Inject constructor(
     displayMetricsInformer: IDisplayDataInformer,
     osDataInformer: IOsDataInformer,
     deviceDataInformer: IDeviceDataInformer,
+    systemServicesInformer: ISystemServicesInformer,
+    hardwareDataInformer: IHardwareDataInformer,
     private val networkDataInformer: INetworkDataInformer,
 ) : ViewModel() {
 
@@ -44,6 +48,18 @@ internal class InfoViewModel @Inject constructor(
     val totalRam = deviceDataInformer.getTotalRam()
     val availableStorage = deviceDataInformer.getAvailableStorage()
     val totalStorage = deviceDataInformer.getTotalStorage()
+
+    val webViewVersion = systemServicesInformer.getWebViewVersion()
+    val googlePlayServicesVersion = systemServicesInformer.getGooglePlayServicesVersion()
+
+    val hardwareFeatures = hardwareDataInformer.getHardwareFeatures()
+    val sensors = hardwareDataInformer.getSensors()
+    val mediaCodecs = hardwareDataInformer.getMediaCodecs()
+    val openglEsVersion = hardwareDataInformer.getOpenglEsVersion()
+    val openglEsVendor = hardwareDataInformer.getOpenglEsVendor()
+    val openglEsRenderer = hardwareDataInformer.getOpenglEsRenderer()
+    val vulkanVersion = hardwareDataInformer.getVulkanVersion()
+    val vulkanLevel = hardwareDataInformer.getVulkanLevel()
 
     private val _isConnected = MutableStateFlow(false)
     val isConnected: StateFlow<Boolean> = _isConnected.asStateFlow()
