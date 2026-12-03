@@ -67,8 +67,8 @@ Turn the app into a clean data source for LLMs: the developer taps "copy", paste
 
 - [x] "Copy as JSON" for the device report (stable keys, no UI labels) alongside the existing "Copy all as text"
 - [x] "Copy as Markdown" (lists/tables) for readable paste into chats
-- [ ] Reuse the same export on other blocks: `packages` (per-app details) and network diagnostics results
-- [ ] Keep the JSON schema stable and versioned so prompts/scripts can rely on it
+- [x] Reuse the same export on other blocks: `packages` (per-app details) and network diagnostics results
+- [x] Keep the JSON schema stable and versioned so prompts/scripts can rely on it
 
 ## 7. Wireless debugging (new module, dev build only)
 

@@ -3,6 +3,7 @@ package merail.tools.packages.impl
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,7 +18,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -25,7 +29,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -84,7 +91,7 @@ internal fun AppDetailsScreen(
             .systemBarsPadding()
             .fillMaxSize(),
     ) {
-        item { BackButton(onBack) }
+        item { AppDetailsTopBar(onBack = onBack, appDetails = appDetails) }
 
         item { AppDetailsHeader(appDetails) }
 
@@ -116,6 +123,56 @@ private fun BackButton(onBack: () -> Unit) {
             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
             contentDescription = stringResource(R.string.packages_back),
         )
+    }
+}
+
+@Composable
+private fun AppDetailsTopBar(
+    onBack: () -> Unit,
+    appDetails: AppDetails,
+) {
+    val context = LocalContext.current
+    var exportMenuExpanded by remember { mutableStateOf(false) }
+
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(end = 8.dp),
+    ) {
+        BackButton(onBack)
+
+        Spacer(modifier = Modifier.weight(1f))
+
+        Box {
+            IconButton(onClick = { exportMenuExpanded = true }) {
+                Icon(
+                    imageVector = Icons.Filled.ContentCopy,
+                    contentDescription = stringResource(R.string.packages_export),
+                )
+            }
+
+            DropdownMenu(
+                expanded = exportMenuExpanded,
+                onDismissRequest = { exportMenuExpanded = false },
+            ) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.packages_copy_markdown)) },
+                    onClick = {
+                        exportMenuExpanded = false
+                        context.copyToClipboard(buildAppDetailsMarkdown(appDetails))
+                    },
+                )
+
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.packages_copy_json)) },
+                    onClick = {
+                        exportMenuExpanded = false
+                        context.copyToClipboard(buildAppDetailsJson(appDetails))
+                    },
+                )
+            }
+        }
     }
 }
 

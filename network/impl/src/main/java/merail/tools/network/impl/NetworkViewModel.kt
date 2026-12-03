@@ -60,6 +60,24 @@ internal class NetworkViewModel @Inject constructor(
     private val _whoisRunning = MutableStateFlow(false)
     val whoisRunning: StateFlow<Boolean> = _whoisRunning.asStateFlow()
 
+    // Last-run query parameters, recorded so the AI-ready export can describe what was probed.
+    internal var lastPingHost = ""
+        private set
+    internal var lastPingPort = 0
+        private set
+    internal var lastPingAttempts = 0
+        private set
+    internal var lastDnsHost = ""
+        private set
+    internal var lastPortScanHost = ""
+        private set
+    internal var lastPortScanStartPort = 0
+        private set
+    internal var lastPortScanEndPort = 0
+        private set
+    internal var lastWhoisDomain = ""
+        private set
+
     init {
         refreshCurrentNetwork()
     }
@@ -77,6 +95,9 @@ internal class NetworkViewModel @Inject constructor(
     }
 
     fun ping(host: String, port: Int, attempts: Int, timeoutMs: Int) {
+        lastPingHost = host
+        lastPingPort = port
+        lastPingAttempts = attempts
         viewModelScope.launch {
             _pingError.value = null
             _pingResults.value = emptyList()
@@ -93,6 +114,7 @@ internal class NetworkViewModel @Inject constructor(
     }
 
     fun dnsLookup(host: String) {
+        lastDnsHost = host
         viewModelScope.launch {
             _dnsError.value = null
             _dnsRecords.value = emptyList()
@@ -106,6 +128,9 @@ internal class NetworkViewModel @Inject constructor(
     }
 
     fun portScan(host: String, startPort: Int, endPort: Int, timeoutMs: Int) {
+        lastPortScanHost = host
+        lastPortScanStartPort = startPort
+        lastPortScanEndPort = endPort
         viewModelScope.launch {
             _portScanError.value = null
             _portScanResults.value = emptyList()
@@ -122,6 +147,7 @@ internal class NetworkViewModel @Inject constructor(
     }
 
     fun whois(domain: String) {
+        lastWhoisDomain = domain
         viewModelScope.launch {
             _whoisError.value = null
             _whoisText.value = ""

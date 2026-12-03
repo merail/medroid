@@ -6,6 +6,9 @@
     <string name="network_expand">Развернуть</string>
     <string name="network_copy">Скопировать</string>
     <string name="network_result">Результат</string>
+    <string name="network_export">Экспорт</string>
+    <string name="network_copy_markdown">Копировать как Markdown</string>
+    <string name="network_copy_json">Копировать как JSON</string>
 
     <string name="network_current_title">Текущая сеть</string>
     <string name="network_current_refresh">Обновить</string>

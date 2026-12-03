@@ -4,6 +4,7 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -20,10 +21,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -67,6 +71,8 @@ internal fun NetworkScreen(
             .fillMaxSize(),
     ) {
         item {
+            val context = LocalContext.current
+
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier
@@ -89,7 +95,37 @@ internal fun NetworkScreen(
                     modifier = Modifier.weight(1f),
                 )
 
-                Spacer(modifier = Modifier.size(48.dp))
+                Box {
+                    var exportMenuExpanded by rememberSaveable { mutableStateOf(false) }
+
+                    IconButton(onClick = { exportMenuExpanded = true }) {
+                        Icon(
+                            imageVector = Icons.Filled.ContentCopy,
+                            contentDescription = stringResource(R.string.network_export),
+                        )
+                    }
+
+                    DropdownMenu(
+                        expanded = exportMenuExpanded,
+                        onDismissRequest = { exportMenuExpanded = false },
+                    ) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.network_copy_markdown)) },
+                            onClick = {
+                                exportMenuExpanded = false
+                                context.copyToClipboard(buildNetworkReportMarkdown(viewModel))
+                            },
+                        )
+
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.network_copy_json)) },
+                            onClick = {
+                                exportMenuExpanded = false
+                                context.copyToClipboard(buildNetworkReportJson(viewModel))
+                            },
+                        )
+                    }
+                }
             }
         }
 
