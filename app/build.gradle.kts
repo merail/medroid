@@ -1,5 +1,3 @@
-import org.gradle.kotlin.dsl.android
-import org.gradle.kotlin.dsl.hilt
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {

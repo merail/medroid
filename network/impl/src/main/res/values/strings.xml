@@ -5,7 +5,6 @@
     <string name="network_collapse">Свернуть</string>
     <string name="network_expand">Развернуть</string>
     <string name="network_copy">Скопировать</string>
-    <string name="network_error">Ошибка</string>
     <string name="network_result">Результат</string>
 
     <string name="network_current_title">Текущая сеть</string>

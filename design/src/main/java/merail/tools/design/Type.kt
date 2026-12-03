@@ -9,8 +9,8 @@ import androidx.compose.ui.unit.sp
 // Set of Material typography styles to start with
 val MedroidTypography = Typography(
     bodyLarge = TextStyle(
-        fontFamily = FontFamily.Companion.Default,
-        fontWeight = FontWeight.Companion.Normal,
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
         lineHeight = 24.sp,
         letterSpacing = 0.5.sp

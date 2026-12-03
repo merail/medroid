@@ -195,6 +195,8 @@ internal class NetworkDiagnostics @Inject constructor(
             }
             true
         } catch (e: Exception) {
+            // A failed connect is the "port closed" result of the scan, not an error;
+            // logging every closed port would flood logcat on a wide range.
             false
         }
 
@@ -233,11 +235,11 @@ internal class NetworkDiagnostics @Inject constructor(
         return wifiManager.connectionInfo.takeIf { it.networkId != -1 }
     }
 
-    private fun wifiBandAndChannel(frequencyMhz: Int): Pair<String, Int>? = when {
-        frequencyMhz == CHANNEL_14_FREQUENCY_MHZ -> "2.4 ГГц" to 14
-        frequencyMhz in 2412..2472 -> "2.4 ГГц" to (frequencyMhz - 2412) / 5 + 1
-        frequencyMhz in 5035..5865 -> "5 ГГц" to (frequencyMhz - 5000) / 5
-        frequencyMhz in 5955..7115 -> "6 ГГц" to (frequencyMhz - 5950) / 5
+    private fun wifiBandAndChannel(frequencyMhz: Int): Pair<String, Int>? = when (frequencyMhz) {
+        CHANNEL_14_FREQUENCY_MHZ -> "2.4 ГГц" to 14
+        in 2412..2472 -> "2.4 ГГц" to (frequencyMhz - 2412) / 5 + 1
+        in 5035..5865 -> "5 ГГц" to (frequencyMhz - 5000) / 5
+        in 5955..7115 -> "6 ГГц" to (frequencyMhz - 5950) / 5
         else -> null
     }
 

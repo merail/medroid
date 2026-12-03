@@ -33,6 +33,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -60,6 +61,7 @@ import merail.tools.devtoolbox.api.IGeneratorTool
 import merail.tools.devtoolbox.api.IRegexTool
 import merail.tools.devtoolbox.api.model.RegexMatch
 import kotlin.math.roundToInt
+import androidx.compose.ui.platform.LocalResources
 
 @Composable
 internal fun DevToolboxScreen(
@@ -306,7 +308,7 @@ private fun ColorToolSection(tool: IColorTool) {
     val hex = rememberSaveable { mutableStateOf("") }
     val rgb = rememberSaveable { mutableStateOf("") }
     val hsl = rememberSaveable { mutableStateOf("") }
-    val previewColor = rememberSaveable { mutableStateOf(0x00000000L) }
+    val previewColor = rememberSaveable { mutableLongStateOf(0x00000000L) }
 
     ExpandableToolItem(title = stringResource(R.string.devtoolbox_color_title)) {
         ToolTextField(
@@ -365,7 +367,7 @@ private fun ColorToolSection(tool: IColorTool) {
 
 @Composable
 private fun ConverterToolSection(tool: IConverterTool) {
-    val density = LocalContext.current.resources.displayMetrics.density
+    val density = LocalResources.current.displayMetrics.density
     val errorText = stringResource(R.string.devtoolbox_error)
 
     val pxDpInput = rememberSaveable { mutableStateOf("") }
