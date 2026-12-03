@@ -10,6 +10,8 @@ import merail.tools.home.HomeRoute
 import merail.tools.home.homeScreen
 import merail.tools.info.impl.infoScreen
 import merail.tools.info.impl.navigateToInfo
+import merail.tools.network.impl.navigateToNetwork
+import merail.tools.network.impl.networkScreen
 import merail.tools.packages.impl.appDetailsScreen
 import merail.tools.packages.impl.navigateToAppDetails
 import merail.tools.packages.impl.navigateToPackages
@@ -29,6 +31,7 @@ fun MedroidNavHost(
             navigateToInfo = navController::navigateToInfo,
             navigateToPackages = navController::navigateToPackages,
             navigateToDevToolbox = navController::navigateToDevToolbox,
+            navigateToNetwork = navController::navigateToNetwork,
         )
 
         infoScreen(onBack = navController::navigateUp)
@@ -43,5 +46,7 @@ fun MedroidNavHost(
         appDetailsScreen(onBack = navController::navigateUp)
 
         devToolboxScreen(onBack = navController::navigateUp)
+
+        networkScreen(onBack = navController::navigateUp)
     }
 }

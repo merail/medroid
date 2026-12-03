@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_title">Диагностика сети</string>
+    <string name="network_back">Назад</string>
+    <string name="network_collapse">Свернуть</string>
+    <string name="network_expand">Развернуть</string>
+    <string name="network_copy">Скопировать</string>
+    <string name="network_error">Ошибка</string>
+    <string name="network_result">Результат</string>
+
+    <string name="network_current_title">Текущая сеть</string>
+    <string name="network_current_refresh">Обновить</string>
+    <string name="network_ip">IP-адрес</string>
+    <string name="network_gateway">Шлюз</string>
+    <string name="network_dns">DNS-серверы</string>
+    <string name="network_link_speed">Скорость соединения</string>
+    <string name="network_link_speed_value">%1$d Мбит/с</string>
+    <string name="network_wifi_band">Диапазон Wi-Fi</string>
+    <string name="network_wifi_channel">Канал</string>
+    <string name="network_wifi_signal">Сигнал</string>
+    <string name="network_wifi_signal_value">%1$d дБм (%2$d%%)</string>
+
+    <string name="network_ping_title">Ping (TCP)</string>
+    <string name="network_ping_host">Хост, например 1.1.1.1</string>
+    <string name="network_ping_port">Порт</string>
+    <string name="network_ping_attempts">Попыток</string>
+    <string name="network_ping_start">Пинговать</string>
+    <string name="network_ping_result_ok">#%1$d: %2$d мс</string>
+    <string name="network_ping_result_fail">#%1$d: нет ответа</string>
+    <string name="network_ping_note">Проверяет, доступен ли хост и порт и как быстро отвечает. ICMP-ping требует root, поэтому используется TCP-подключение</string>
+
+    <string name="network_dns_title">DNS</string>
+    <string name="network_dns_host">Домен, например example.com</string>
+    <string name="network_dns_lookup">Запросить</string>
+    <string name="network_dns_empty">Записей не найдено</string>
+    <string name="network_dns_note">Показывает, как домен резолвится: A (IPv4) и AAAA (IPv6) — адреса, MX — почтовый сервер, TXT — текстовые записи</string>
+
+    <string name="network_portscan_title">Сканирование портов</string>
+    <string name="network_portscan_host">Хост, например 192.168.1.1</string>
+    <string name="network_portscan_start">От</string>
+    <string name="network_portscan_end">До</string>
+    <string name="network_portscan_run">Сканировать</string>
+    <string name="network_portscan_open">Открыто портов: %1$d</string>
+    <string name="network_portscan_none">Открытых портов не найдено</string>
+    <string name="network_portscan_scanning">Сканирование…</string>
+    <string name="network_portscan_note">Проверяет, какие порты на хосте открыты: на них работают службы (80 — сайт, 22 — SSH, 443 — HTTPS)</string>
+
+    <string name="network_whois_title">Whois</string>
+    <string name="network_whois_domain">Домен, например example.com</string>
+    <string name="network_whois_run">Запросить</string>
+    <string name="network_whois_note">Показывает, кто и когда зарегистрировал домен или IP: регистратора и даты</string>
+</resources>

@@ -7,4 +7,6 @@
     <string name="home_packages_description">Установленные приложения и их packageName</string>
     <string name="home_devtoolbox_title">Инструменты разработчика</string>
     <string name="home_devtoolbox_description">Base64 и\u00A0хэши, regex, генераторы, цвет и\u00A0конвертеры</string>
+    <string name="home_network_title">Диагностика сети</string>
+    <string name="home_network_description">Ping, DNS, порты, whois и\u00A0текущая сеть</string>
 </resources>

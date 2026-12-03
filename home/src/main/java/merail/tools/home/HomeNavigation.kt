@@ -11,12 +11,14 @@ fun NavGraphBuilder.homeScreen(
     navigateToInfo: () -> Unit,
     navigateToPackages: () -> Unit,
     navigateToDevToolbox: () -> Unit,
+    navigateToNetwork: () -> Unit,
 ) {
     composable<HomeRoute> {
         HomeScreen(
             onInfoClick = navigateToInfo,
             onPackagesClick = navigateToPackages,
             onDevToolboxClick = navigateToDevToolbox,
+            onNetworkClick = navigateToNetwork,
         )
     }
 }

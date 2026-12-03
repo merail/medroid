@@ -69,4 +69,6 @@ dependencies {
     implementation(projects.packages.impl)
     implementation(projects.devtoolbox.api)
     implementation(projects.devtoolbox.impl)
+    implementation(projects.network.api)
+    implementation(projects.network.impl)
 }

@@ -43,11 +43,11 @@ Dropped as unnecessary (2026-11-29): JSON formatter/validator, YAML ↔ JSON, JW
 
 ## 4. Network diagnostics (new module)
 
-Only `INTERNET` (Safe). Full SSID/BSSID would need location (`ACCESS_FINE_LOCATION`, Sensitive) — skip it.
+Only `INTERNET` (Safe) plus `ACCESS_NETWORK_STATE` and `ACCESS_WIFI_STATE` (Normal). Full SSID/BSSID would need location (`ACCESS_FINE_LOCATION`, Sensitive) — skip it.
 
-- [ ] ping (ICMP or TCP ping), traceroute
-- [ ] port scan (TCP connect), DNS lookup (A/AAAA/MX/TXT), whois
-- [ ] current network: IP, gateway, DNS servers, DHCP server, link speed, Wi-Fi band/channel, signal level
+- [x] ping — TCP ping (connect + RTT). Real ICMP ping and traceroute need raw sockets/root, so traceroute is dropped; the screen notes that ICMP is unavailable without root
+- [x] port scan (TCP connect), DNS lookup (A/AAAA via system resolver, MX/TXT via DNS-over-HTTPS), whois (port 43, IANA referral)
+- [x] current network: IP, gateway, DNS servers, link speed, Wi-Fi band/channel, signal level. DHCP server is not exposed by the public API — skipped
 
 ## 5. Device information (evolution of `info`)
 

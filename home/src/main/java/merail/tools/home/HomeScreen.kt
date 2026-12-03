@@ -16,6 +16,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.PhoneAndroid
+import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,6 +35,7 @@ internal fun HomeScreen(
     onInfoClick: () -> Unit,
     onPackagesClick: () -> Unit,
     onDevToolboxClick: () -> Unit,
+    onNetworkClick: () -> Unit,
 ) {
     LazyColumn(
         modifier = Modifier
@@ -77,6 +79,15 @@ internal fun HomeScreen(
                 title = stringResource(R.string.home_devtoolbox_title),
                 description = stringResource(R.string.home_devtoolbox_description),
                 onClick = onDevToolboxClick,
+            )
+        }
+
+        item {
+            ToolItem(
+                icon = Icons.Filled.Wifi,
+                title = stringResource(R.string.home_network_title),
+                description = stringResource(R.string.home_network_description),
+                onClick = onNetworkClick,
             )
         }
     }
