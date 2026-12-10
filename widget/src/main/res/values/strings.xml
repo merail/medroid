@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Medroid</string>
+    <string name="widget_loading">Medroid</string>
+
+    <string name="widgets_title">Виджеты</string>
+    <string name="widgets_back">Назад</string>
+    <string name="widgets_empty">Виджеты ещё не добавлены.</string>
+    <string name="widgets_add_hint">Зажмите свободное место на рабочем столе и добавьте виджет «Medroid».</string>
+    <string name="widgets_item_title">Виджет %1$d</string>
+    <string name="widgets_item_summary">Показывать: %1$s</string>
+    <string name="widgets_none_enabled">Все блоки выключены</string>
+    <string name="widgets_configure">Настроить</string>
+    <string name="widgets_block_network">Сеть</string>
+    <string name="widgets_block_device">Устройство</string>
+    <string name="widgets_block_generator">Кнопки</string>
+
+    <string name="config_title">Настройка виджета</string>
+    <string name="config_network">Сеть (IP, шлюз, DNS, сигнал)</string>
+    <string name="config_device">Устройство (версия, модель, память)</string>
+    <string name="config_generator">Кнопки-генераторы (UUID, строка, timestamp)</string>
+    <string name="config_save">Готово</string>
+</resources>
